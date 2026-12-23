@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.local
+server/.env
+server/certs/
+/backups/
+.DS_Store
+Thumbs.db
+server/logs/
+perf-results.json
+server/backups/
+server/backups-test/

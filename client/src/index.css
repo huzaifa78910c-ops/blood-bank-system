@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens: one medical colour palette for the whole app (SRS 3.3
+ * "unified color palette"). Crimson for brand and primary actions, slate for
+ * text, teal for positive status, amber for warnings.
+ *
+ * Motion: every animation below is decorative and short. All of it is turned
+ * off for people who ask for reduced motion (see the media query at the end).
+ */
+@theme {
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-300: #fda4af;
+  --color-brand-400: #fb7185;
+  --color-brand-500: #e11d48;
+  --color-brand-600: #be123c;
+  --color-brand-700: #9f1239;
+  --color-brand-800: #881337;
+  --color-brand-900: #5f0f27;
+  --color-brand-950: #3b0718;
+  --color-ok-50: #f0fdfa;
+  --color-ok-600: #0d9488;
+  --color-ok-700: #0f766e;
+  --color-warn-50: #fffbeb;
+  --color-warn-600: #d97706;
+  --color-warn-700: #b45309;
+  --font-sans: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Editorial serif for big headings: gives the site its own voice. */
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  /* Warm "paper" and "ink" used by the public site and page backgrounds. */
+  --color-paper: #faf7f2;
+  --color-paper-2: #f3ede4;
+  --color-ink: #1f1a1d;
+
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-scale-in: scale-in 0.45s var(--ease-spring) both;
+  --animate-slide-in-left: slide-in-left 0.35s var(--ease-out-expo) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-gradient: gradient-pan 8s ease infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-ecg: ecg-draw 3.2s linear infinite;
+  --animate-grow-x: grow-x 1s var(--ease-out-expo) both;
+  --animate-page-in: page-in 0.55s var(--ease-out-expo) both;
+  --animate-pop-in: pop-in 0.4s var(--ease-spring) both;
+  --animate-bell-ring: bell-ring 0.9s ease-in-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-100%); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 25px) scale(0.95); }
+  }
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes ping-slow {
+    0% { transform: scale(1); opacity: 0.55; }
+    80%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes ecg-draw {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.995); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes route-progress {
+    0% { transform: scaleX(0); opacity: 1; }
+    60% { transform: scaleX(0.85); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes bell-ring {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(18deg); }
+    30% { transform: rotate(-16deg); }
+    45% { transform: rotate(12deg); }
+    60% { transform: rotate(-8deg); }
+    75% { transform: rotate(4deg); }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-slate-800 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Default heading face; utility classes (e.g. the serif) can override it. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand-600;
+}
+
+::selection {
+  @apply bg-brand-200 text-brand-900;
+}
+
+/* Soft dotted grid used behind the app content and hero sections. */
+.bg-grid {
+  background-image: radial-gradient(rgb(148 163 184 / 0.25) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-brand-500 via-rose-400 to-orange-300 bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: var(--animate-gradient);
+}
+
+/* Glass panel used on dark backgrounds. */
+.glass {
+  @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+}
+
+/* Every data table inside the app gets the same hover row highlight. */
+main tbody tr {
+  transition: background-color 0.18s ease;
+}
+main tbody tr:hover {
+  background-color: rgb(255 241 242 / 0.55);
+}
+main thead {
+  @apply text-slate-500;
+}
+
+/* Reveal-on-scroll: elements start hidden and animate in when visible (see Reveal.tsx). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Native dialog: fade and lift in. */
+dialog[open] {
+  animation: var(--animate-scale-in);
+}
+dialog::backdrop {
+  backdrop-filter: blur(3px);
+}
+
+/* Shine sweep across primary buttons on hover. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+
+/* Route change: a thin bar sweeps across the top (see RouteProgress). */
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--color-brand-500), #fb923c, var(--color-brand-400));
+  box-shadow: 0 0 12px rgb(225 29 72 / 0.6);
+  animation: route-progress 0.7s var(--ease-out-expo) forwards;
+  pointer-events: none;
+}
+
+/* Pointer-following glow on cards (see useSpotlight). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), rgb(225 29 72 / 0.07), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Table rows slide in one after another the first time a table shows. */
+main tbody tr {
+  animation: row-in 0.45s var(--ease-out-expo) both;
+}
+main tbody tr:nth-child(2) { animation-delay: 30ms; }
+main tbody tr:nth-child(3) { animation-delay: 60ms; }
+main tbody tr:nth-child(4) { animation-delay: 90ms; }
+main tbody tr:nth-child(5) { animation-delay: 120ms; }
+main tbody tr:nth-child(6) { animation-delay: 150ms; }
+main tbody tr:nth-child(7) { animation-delay: 180ms; }
+main tbody tr:nth-child(8) { animation-delay: 210ms; }
+main tbody tr:nth-child(9) { animation-delay: 240ms; }
+main tbody tr:nth-child(n + 10) { animation-delay: 270ms; }
+
+/* Children of a .stagger container rise in one by one. */
+.stagger > * {
+  animation: var(--animate-fade-up);
+}
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(n + 6) { animation-delay: 300ms; }
+
+/* Thin, quiet scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+
+/* WCAG 2.3.3: honour the user's "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .route-progress,
+  .spotlight::before {
+    display: none;
+  }
+}

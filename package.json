@@ -1,0 +1,41 @@
+{
+  "name": "blood-bank-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blood Donor & Blood Bank Management System (SRS v1.0, Group 6)",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c red,blue \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "start:hosted": "npm run db:migrate && npm run db:seed && npm start",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "db:demo": "npm run db:demo -w server",
+    "test": "npm test -w server && npm test -w client",
+    "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w server && npm run typecheck -w client",
+    "backup": "npm run backup -w server",
+    "restore": "npm run restore -w server --",
+    "perf": "npm run perf -w server --",
+    "audit:deps": "npm audit --omit=dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
